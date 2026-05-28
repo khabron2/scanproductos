@@ -1,0 +1,6 @@
+{
+  "name": "Barcode Sheet Scanner",
+  "description": "Scan barcodes using your camera, look up products in Google Sheets, and generate professional PDF reports.",
+  "requestFramePermissions": ["camera"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
