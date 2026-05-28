@@ -113,6 +113,14 @@ export async function fetchProductsFromSheet(
   const rows = data.values || [];
 
   if (rows.length === 0) {
+    try {
+      // Automatically construct template headers if sheet has no content at all
+      await updateSheetValues(accessToken, spreadsheetId, `${sheetName}!A1:E1`, [
+        ['Código de barras', 'Producto', 'Precio', 'Categoría', 'Stock']
+      ]);
+    } catch (e) {
+      console.error('Error writing default headers to empty sheet:', e);
+    }
     return [];
   }
 

@@ -177,7 +177,7 @@ export default function BarcodeScanner({ onScan, productsCatalog, isLoadingCatal
                   <p>{cameraError}</p>
                   <button
                     onClick={() => setActiveTab('simulator')}
-                    className="text-indigo-600 hover:text-indigo-805 font-bold underline block cursor-pointer"
+                    className="text-indigo-600 hover:text-indigo-800 font-bold underline block cursor-pointer"
                   >
                     Ir al simulador de demostración rápido →
                   </button>
@@ -210,7 +210,7 @@ export default function BarcodeScanner({ onScan, productsCatalog, isLoadingCatal
                 <button
                   type="submit"
                   id="btn-scan-manual"
-                  className="bg-indigo-600 hover:bg-slate-905 duration-200 text-white font-semibold rounded-xl px-5 transition-all text-sm shadow-sm cursor-pointer"
+                  className="bg-indigo-600 hover:bg-indigo-700 duration-200 text-white font-semibold rounded-xl px-5 transition-all text-sm shadow-sm cursor-pointer"
                 >
                   Procesar
                 </button>

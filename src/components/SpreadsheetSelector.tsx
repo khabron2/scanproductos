@@ -118,7 +118,7 @@ export default function SpreadsheetSelector({ accessToken, onSelect }: Spreadshe
               id="btn-create-sheet"
               onClick={handleCreateNew}
               disabled={isCreating}
-              className="bg-indigo-600 hover:bg-slate-905 duration-200 disabled:opacity-50 text-white font-semibold rounded-xl px-4 py-2.5 transition-colors text-xs flex items-center justify-center gap-1.5 shrink-0 cursor-pointer"
+              className="bg-indigo-600 hover:bg-indigo-700 duration-200 disabled:opacity-50 text-white font-semibold rounded-xl px-4 py-2.5 transition-colors text-xs flex items-center justify-center gap-1.5 shrink-0 cursor-pointer"
             >
               {isCreating ? (
                 <>
@@ -245,7 +245,7 @@ export default function SpreadsheetSelector({ accessToken, onSelect }: Spreadshe
           id="btn-confirm-sheet-link"
           onClick={handleConfirmSelected}
           disabled={!selectedId && !manualId}
-          className="w-full bg-indigo-600 hover:bg-slate-90b duration-200 disabled:opacity-40 disabled:cursor-not-allowed text-white font-bold rounded-xl py-3.5 transition-all text-sm flex items-center justify-center gap-2 shadow-md shadow-indigo-100"
+          className="w-full bg-indigo-600 hover:bg-indigo-700 duration-200 disabled:opacity-40 disabled:cursor-not-allowed text-white font-bold rounded-xl py-3.5 transition-all text-sm flex items-center justify-center gap-2 shadow-md shadow-indigo-100"
         >
           <Check size={16} />
           <span>Vincular y Cargar Inventario</span>

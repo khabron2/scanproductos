@@ -116,6 +116,8 @@ export default function App() {
     setIsLoadingCatalog(true);
     setCatalogError(null);
     try {
+      let currentSheetName = sheetName;
+
       // 1. Fetch spreadsheet general details to verify access and get real title
       const response = await fetch(`https://sheets.googleapis.com/v4/spreadsheets/${spreadsheetId}`, {
         headers: { Authorization: `Bearer ${accessToken}` },
@@ -123,10 +125,39 @@ export default function App() {
       if (response.ok) {
         const metadata = await response.json();
         setSpreadsheetTitle(metadata.properties.title);
+
+        const sheets = (metadata.sheets || []).map((s: any) => s.properties?.title).filter(Boolean);
+        if (sheets.length > 0) {
+          const hasTargetSheet = sheets.some((s: string) => s.toLowerCase() === currentSheetName.toLowerCase());
+          if (!hasTargetSheet) {
+            // Find a sheet whose name suggests inventory/products, or fall back to the first sheet tab
+            const match = sheets.find((s: string) => 
+              s.toLowerCase().includes('prod') || 
+              s.toLowerCase().includes('invent') || 
+              s.toLowerCase().includes('stock') ||
+              s.toLowerCase().includes('hoja') ||
+              s.toLowerCase().includes('sheet')
+            ) || sheets[0];
+            
+            if (match) {
+              currentSheetName = match;
+              setSheetName(match);
+              localStorage.setItem('barcode_sheet_name', match);
+            }
+          } else {
+            // Use exact casing from the spreadsheet
+            const exactMatch = sheets.find((s: string) => s.toLowerCase() === currentSheetName.toLowerCase());
+            if (exactMatch && exactMatch !== currentSheetName) {
+              currentSheetName = exactMatch;
+              setSheetName(exactMatch);
+              localStorage.setItem('barcode_sheet_name', exactMatch);
+            }
+          }
+        }
       }
 
       // 2. Load the actual rows
-      const products = await fetchProductsFromSheet(accessToken, spreadsheetId, sheetName);
+      const products = await fetchProductsFromSheet(accessToken, spreadsheetId, currentSheetName);
       setProductsCatalog(products);
     } catch (err: any) {
       console.error(err);
